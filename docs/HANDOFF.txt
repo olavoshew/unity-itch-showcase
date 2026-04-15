@@ -1,0 +1,71 @@
+HAND-OFF: Counterweight Pipeline -> itch.io + Portfolio Website
+==============================================================
+
+STATUS: Core mechanic complete (23 C# scripts), GameScene exists, no WebGL build yet.
+NEXT: Polish, WebGL build, itch.io upload, portfolio integration.
+
+REMAINING UNITY EDITOR TASKS
+-----------------------------
+
+  1. Shader Graph (Phase 3)
+     Open Unity > Assets/Shaders/
+     Create at least one Shader Graph shader. Suggested: a slime fill effect that
+     uses vertex displacement + fresnel glow to show liquid level inside pipes.
+     Apply it to the pipe material.
+
+  2. Start Screen
+     Create a new scene "StartScreen" in Assets/Scenes/.
+     UI Canvas with title "Counterweight Pipeline", subtitle "Press Space or Tap to Start".
+     On input: SceneManager.LoadScene("GameScene").
+     Add StartScreen to Build Settings index 0.
+
+  3. Game Over / Success Panel
+     In GameScene, add a Canvas-based panel that appears on GameState.Success.
+     Show "Pipeline Complete!" + Retry button (reloads scene).
+     Wire it to GameEvents.OnGameStateChanged.
+
+  4. WebGL Build Settings
+     File > Build Settings > WebGL
+     Player Settings:
+       - Compression Format: Brotli (smallest)
+       - Memory Size: 256MB
+       - Exception handling: None (faster, smaller)
+       - Color Space: Linear (URP default)
+       - Strip Engine Code: ON
+     Build to: build/ folder
+
+  5. Test in browser
+     Use "Build and Run" or python -m http.server in build/ folder.
+     Verify: Chrome, Firefox, mobile Safari (via phone on same network).
+     Check console for errors, verify 30fps minimum.
+
+DEPLOYMENT STEPS
+----------------
+
+  STEP 1 - Push to GitHub
+    cd c:\Code\Portfolio\02-unity-itch-showcase
+    git init
+    git add -A
+    git commit -m "feat: Counterweight Pipeline physics puzzle"
+    gh repo create unity-itch-showcase --public --source=. --push
+
+  STEP 2 - Upload to itch.io
+    Option A (web): https://itch.io/game/new -> Upload ZIP of build/ folder
+    Option B (butler): butler push build/ olavoshew/counterweight-pipeline:html5
+
+  STEP 3 - Add to website
+    File: c:\Code\Websites\_mine\index.html
+    Insert the HTML from: docs/portfolio-snippet.html
+    Update work-number if position changes.
+    Update itch.io URL placeholder.
+
+  STEP 4 - Deploy website
+    cd c:\Code\Websites\_mine
+    npm run build
+    Deploy to hosting.
+
+FILES IN THIS HAND-OFF
+-----------------------
+  docs/portfolio-snippet.html   HTML block ready to paste into index.html
+  docs/DECISIONS.md             Architecture decisions and mechanic rationale
+  README.md                     itch.io link, tech stack, build instructions
